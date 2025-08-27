@@ -1,0 +1,23 @@
+{
+    "manifest_version": 3,
+    "name": "Dictée vocale DHIS2",
+    "version": "3.0",
+    "description": "Saisie de donnée de DHIS2 à la voix (Français) AVEC QUELQUES COMMANDES SUIVANTES : 'répète', 'encore', 'next', 'tableau', 'un', 'une', 'deux', 'trois', 'quatre'.",
+    "permissions": ["scripting",
+        "activeTab"],
+    "icons": {
+        "16": "icon16.png",
+        "48": "icon48.png",
+        "128": "icon128.png"
+    },
+    "action": {
+        "default_title": "Activer la dictée vocale"
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [{
+        "matches": ["https://ministere-sante.mg/dhis-web-dataentry/index.action"],
+        "js": ["content.js"]
+    }]
+}
